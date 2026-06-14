@@ -1,0 +1,94 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoinPulse — Crypto News Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Coin<span>Pulse</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/news.html">News</a></li>
+      <li><a href="pages/markets.html">Markets</a></li>
+      <li><a href="pages/categories.html">Categories</a></li>
+    </ul>
+    <div class="nav-right" id="nav-right">
+      <a href="pages/login.html"><button class="btn-login">Login</button></a>
+      <a href="pages/register.html"><button class="btn-register">Register</button></a>
+    </div>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker" id="ticker">
+    <div class="ticker-item"><span class="ticker-name">BTC</span><span class="ticker-price" id="btc-price">Loading...</span></div>
+    <div class="ticker-item"><span class="ticker-name">ETH</span><span class="ticker-price" id="eth-price">Loading...</span></div>
+    <div class="ticker-item"><span class="ticker-name">BNB</span><span class="ticker-price" id="bnb-price">Loading...</span></div>
+    <div class="ticker-item"><span class="ticker-name">SOL</span><span class="ticker-price" id="sol-price">Loading...</span></div>
+    <div class="ticker-item"><span class="ticker-name">XRP</span><span class="ticker-price" id="xrp-price">Loading...</span></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Your #1 Source for <span>Crypto News</span></h1>
+    <p>Stay updated with the latest blockchain, DeFi, and cryptocurrency news.</p>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search news, coins, topics...">
+      <button onclick="searchNews()">Search</button>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+
+    <!-- NEWS FEED -->
+    <div>
+      <div class="section-title">
+        Latest News <span class="badge">LIVE</span>
+      </div>
+      <div class="news-grid" id="news-container">
+        <p class="loading">Loading news...</p>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- LIVE PRICES -->
+      <div class="sidebar-card">
+        <div class="sidebar-title">Live Prices</div>
+        <div id="prices-container">
+          <p class="loading">Loading...</p>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="sidebar-card">
+        <div class="sidebar-title">Categories</div>
+        <div class="category-list">
+          <button class="cat-btn" onclick="filterByCategory('Bitcoin')">Bitcoin</button>
+          <button class="cat-btn" onclick="filterByCategory('Ethereum')">Ethereum</button>
+          <button class="cat-btn" onclick="filterByCategory('DeFi')">DeFi</button>
+          <button class="cat-btn" onclick="filterByCategory('NFT')">NFT</button>
+          <button class="cat-btn" onclick="filterByCategory('Regulation')">Regulation</button>
+          <button class="cat-btn" onclick="filterByCategory('Altcoins')">Altcoins</button>
+          <button class="cat-btn" onclick="filterByCategory('Web3')">Web3</button>
+          <button class="cat-btn" onclick="filterByCategory('Mining')">Mining</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2026 <span>CoinPulse</span> &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

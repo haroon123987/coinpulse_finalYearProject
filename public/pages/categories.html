@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — CoinPulse</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .categories-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 32px;
+    }
+    .categories-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .categories-subtitle {
+      color: #a0aec0;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .category-card {
+      background: #0d1224;
+      border: 1px solid #1e2a45;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .category-card:hover {
+      border-color: #f0b429;
+      transform: translateY(-2px);
+    }
+    .category-card.active {
+      border-color: #f0b429;
+      background: #1a2235;
+    }
+    .category-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .category-name {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .category-count {
+      color: #4a5568;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><a href="../index.html">Coin<span>Pulse</span></a></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="markets.html">Markets</a></li>
+      <li><a href="categories.html">Categories</a></li>
+    </ul>
+    <div class="nav-right" id="nav-right">
+      <a href="login.html"><button class="btn-login">Login</button></a>
+      <a href="register.html"><button class="btn-register">Register</button></a>
+    </div>
+  </nav>
+
+  <div class="categories-container">
+    <div class="categories-title">News Categories</div>
+    <div class="categories-subtitle">Browse news by category</div>
+
+    <!-- CATEGORY CARDS -->
+    <div class="categories-grid">
+      <div class="category-card" onclick="filterCategory('Bitcoin')">
+        <div class="category-icon">₿</div>
+        <div class="category-name">Bitcoin</div>
+        <div class="category-count">BTC News</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Ethereum')">
+        <div class="category-icon">⟠</div>
+        <div class="category-name">Ethereum</div>
+        <div class="category-count">ETH News</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('DeFi')">
+        <div class="category-icon">🏦</div>
+        <div class="category-name">DeFi</div>
+        <div class="category-count">Decentralized Finance</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('NFT')">
+        <div class="category-icon">🎨</div>
+        <div class="category-name">NFT</div>
+        <div class="category-count">Digital Collectibles</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Regulation')">
+        <div class="category-icon">⚖️</div>
+        <div class="category-name">Regulation</div>
+        <div class="category-count">Crypto Laws</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Altcoins')">
+        <div class="category-icon">🪙</div>
+        <div class="category-name">Altcoins</div>
+        <div class="category-count">Alternative Coins</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Web3')">
+        <div class="category-icon">🌐</div>
+        <div class="category-name">Web3</div>
+        <div class="category-count">Decentralized Web</div>
+      </div>
+      <div class="category-card" onclick="filterCategory('Mining')">
+        <div class="category-icon">⛏️</div>
+        <div class="category-name">Mining</div>
+        <div class="category-count">Crypto Mining</div>
+      </div>
+    </div>
+
+    <!-- NEWS RESULTS -->
+    <div id="category-results" style="display:none">
+      <div class="section-title" id="results-title"></div>
+      <div class="news-grid" id="news-container"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2026 <span>CoinPulse</span> &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+
+    async function filterCategory(category) {
+      // Highlight active card
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.classList.remove('active');
+      });
+      event.currentTarget.classList.add('active');
+
+      try {
+        const response = await fetch(`${API_URL}/news/category/${category}`);
+        const news = await response.json();
+
+        document.getElementById('category-results').style.display = 'block';
+        document.getElementById('results-title').innerHTML =
+          `${category} News <span class="badge">${news.length}</span>`;
+
+        const container = document.getElementById('news-container');
+
+        if (news.length === 0) {
+          container.innerHTML = '<p class="no-news">No news found in this category.</p>';
+          return;
+        }
+
+        container.innerHTML = news.map(n => `
+          <div class="news-card" onclick="window.location.href='article.html?id=${n._id}'">
+            <div class="news-img">
+              <img src="${n.image || 'https://via.placeholder.com/100x75?text=News'}" alt="${n.title}">
+            </div>
+            <div class="news-content">
+              <span class="news-tag">${n.category}</span>
+              <div class="news-title">${n.title}</div>
+              <div class="news-meta">${new Date(n.createdAt).toLocaleDateString()}</div>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('category-results').scrollIntoView({ behavior: 'smooth' });
+
+      } catch (error) {
+        console.log('Category filter error:', error);
+      }
+    }
+
+    function checkLogin() {
+      const token = localStorage.getItem('token');
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+      const navRight = document.getElementById('nav-right');
+      if (token && user) {
+        navRight.innerHTML = `
+          <span style="color:#a0aec0;font-size:14px">Hi, ${user.username}</span>
+          ${user.role === 'admin' ? '<a href="admin.html"><button class="btn-login">Admin</button></a>' : ''}
+          <button class="btn-login" onclick="logout()">Logout</button>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.reload();
+    }
+
+    window.onload = function () {
+      checkLogin();
+    };
+  </script>
+
+</body>
+</html>

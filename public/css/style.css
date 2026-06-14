@@ -1,0 +1,400 @@
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0a0e1a;
+  color: #e0e6f0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #0d1224;
+  border-bottom: 1px solid #1e2a45;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f0b429;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #a0aec0;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #f0b429;
+}
+
+.nav-right {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-login {
+  background: transparent;
+  border: 1px solid #2d3a55;
+  color: #a0aec0;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  border-color: #f0b429;
+  color: #f0b429;
+}
+
+.btn-register {
+  background: #f0b429;
+  border: none;
+  color: #0a0e1a;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-register:hover {
+  background: #d4a020;
+}
+
+/* ===== TICKER ===== */
+.ticker {
+  background: #0d1224;
+  border-bottom: 1px solid #1e2a45;
+  padding: 8px 32px;
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+}
+
+.ticker-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.ticker-name {
+  color: #a0aec0;
+}
+
+.ticker-price {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.ticker-up {
+  color: #48bb78;
+  font-size: 12px;
+}
+
+.ticker-down {
+  color: #fc8181;
+  font-size: 12px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: #0d1224;
+  padding: 56px 32px 48px;
+  border-bottom: 1px solid #1e2a45;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.hero h1 span {
+  color: #f0b429;
+}
+
+.hero p {
+  color: #a0aec0;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.search-bar {
+  display: flex;
+  max-width: 500px;
+}
+
+.search-bar input {
+  flex: 1;
+  background: #1a2235;
+  border: 1px solid #2d3a55;
+  border-right: none;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 8px 0 0 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: #4a5568;
+}
+
+.search-bar button {
+  background: #f0b429;
+  border: none;
+  color: #0a0e1a;
+  padding: 12px 24px;
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  background: #f0b429;
+  color: #0a0e1a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* ===== NEWS CARDS ===== */
+.news-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.news-card {
+  background: #0d1224;
+  border: 1px solid #1e2a45;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  gap: 18px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.news-card:hover {
+  border-color: #f0b429;
+}
+
+.news-img {
+  width: 100px;
+  height: 75px;
+  background: #1a2235;
+  border-radius: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.news-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-content {
+  flex: 1;
+}
+
+.news-tag {
+  background: #1a2235;
+  color: #f0b429;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.news-title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.news-meta {
+  color: #4a5568;
+  font-size: 12px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-card {
+  background: #0d1224;
+  border: 1px solid #1e2a45;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #1e2a45;
+}
+
+.coin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #111827;
+}
+
+.coin-row:last-child {
+  border-bottom: none;
+}
+
+.coin-info .coin-name {
+  font-size: 13px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.coin-info .coin-sym {
+  font-size: 11px;
+  color: #4a5568;
+}
+
+.coin-price {
+  font-size: 13px;
+  color: #ffffff;
+  text-align: right;
+}
+
+.coin-change-up {
+  font-size: 12px;
+  color: #48bb78;
+  text-align: right;
+}
+
+.coin-change-down {
+  font-size: 12px;
+  color: #fc8181;
+  text-align: right;
+}
+
+/* ===== CATEGORIES ===== */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cat-btn {
+  background: #1a2235;
+  border: 1px solid #2d3a55;
+  color: #a0aec0;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cat-btn:hover {
+  border-color: #f0b429;
+  color: #f0b429;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0d1224;
+  border-top: 1px solid #1e2a45;
+  padding: 24px 32px;
+  text-align: center;
+  color: #4a5568;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+.footer span {
+  color: #f0b429;
+}
+
+/* ===== LOADING ===== */
+.loading {
+  text-align: center;
+  color: #a0aec0;
+  padding: 40px;
+  font-size: 15px;
+}
+
+/* ===== NO NEWS ===== */
+.no-news {
+  text-align: center;
+  color: #4a5568;
+  padding: 40px;
+  font-size: 15px;
+}

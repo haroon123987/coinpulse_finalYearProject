@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News — CoinPulse</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><a href="../index.html">Coin<span>Pulse</span></a></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="markets.html">Markets</a></li>
+      <li><a href="categories.html">Categories</a></li>
+    </ul>
+    <div class="nav-right" id="nav-right">
+      <a href="login.html"><button class="btn-login">Login</button></a>
+      <a href="register.html"><button class="btn-register">Register</button></a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Latest <span>Crypto News</span></h1>
+    <p>Stay updated with the latest cryptocurrency news from around the world.</p>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search news...">
+      <button onclick="searchNews()">Search</button>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <div>
+      <div class="section-title">All News <span class="badge">LIVE</span></div>
+      <div class="news-grid" id="news-container">
+        <p class="loading">Loading news...</p>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Categories</div>
+        <div class="category-list">
+          <button class="cat-btn" onclick="filterByCategory('Bitcoin')">Bitcoin</button>
+          <button class="cat-btn" onclick="filterByCategory('Ethereum')">Ethereum</button>
+          <button class="cat-btn" onclick="filterByCategory('DeFi')">DeFi</button>
+          <button class="cat-btn" onclick="filterByCategory('NFT')">NFT</button>
+          <button class="cat-btn" onclick="filterByCategory('Regulation')">Regulation</button>
+          <button class="cat-btn" onclick="filterByCategory('Altcoins')">Altcoins</button>
+          <button class="cat-btn" onclick="filterByCategory('Web3')">Web3</button>
+          <button class="cat-btn" onclick="filterByCategory('Mining')">Mining</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2026 <span>CoinPulse</span> &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+
+    async function fetchNews() {
+      try {
+        const [localRes, externalRes] = await Promise.all([
+          fetch(`${API_URL}/news`),
+          fetch(`${API_URL}/external-news`)
+        ]);
+        const localNews = await localRes.json();
+        const externalNews = await externalRes.json();
+        const allNews = [...localNews, ...externalNews];
+        displayNews(allNews);
+      } catch (error) {
+        document.getElementById('news-container').innerHTML =
+          '<p class="no-news">Failed to load news.</p>';
+      }
+    }
+
+    function displayNews(newsArray) {
+      const container = document.getElementById('news-container');
+      if (newsArray.length === 0) {
+        container.innerHTML = '<p class="no-news">No news found.</p>';
+        return;
+      }
+      container.innerHTML = newsArray.map(news => {
+        const isExternal = news.url ? true : false;
+        const link = isExternal ? news.url : `article.html?id=${news._id}`;
+        const target = isExternal ? '_blank' : '_self';
+        return `
+          <div class="news-card" onclick="window.open('${link}', '${target}')">
+            <div class="news-img">
+              <img src="${news.image || 'https://via.placeholder.com/100x75?text=News'}" alt="${news.title}">
+            </div>
+            <div class="news-content">
+              <span class="news-tag">${news.category || 'Crypto'}</span>
+              <div class="news-title">${news.title}</div>
+              <div class="news-meta">${news.source ? news.source + ' · ' : ''}${readTime(news.content)} min read</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function searchNews() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const cards = document.querySelectorAll('.news-card');
+      cards.forEach(card => {
+        const title = card.querySelector('.news-title').textContent.toLowerCase();
+        card.style.display = title.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    async function filterByCategory(category) {
+      try {
+        const response = await fetch(`${API_URL}/news/category/${category}`);
+        const news = await response.json();
+        displayNews(news);
+        document.querySelector('.section-title').innerHTML =
+          `${category} News <span class="badge">${news.length}</span>`;
+      } catch (error) {
+        console.log('Filter error:', error);
+      }
+    }
+
+    function readTime(content) {
+      if (!content) return 1;
+      const words = content.split(' ').length;
+      return Math.ceil(words / 200);
+    }
+
+    function checkLogin() {
+      const token = localStorage.getItem('token');
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+      const navRight = document.getElementById('nav-right');
+      if (token && user) {
+        navRight.innerHTML = `
+          <span style="color:#a0aec0;font-size:14px">Hi, ${user.username}</span>
+          ${user.role === 'admin' ? '<a href="admin.html"><button class="btn-login">Admin</button></a>' : ''}
+          <button class="btn-login" onclick="logout()">Logout</button>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.reload();
+    }
+
+    window.onload = function () {
+      fetchNews();
+      checkLogin();
+    };
+  </script>
+
+</body>
+</html>

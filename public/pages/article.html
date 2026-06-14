@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article — CoinPulse</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .article-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 32px;
+    }
+    .article-tag {
+      background: #1a2235;
+      color: #f0b429;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .article-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .article-meta {
+      color: #4a5568;
+      font-size: 13px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 16px;
+    }
+    .article-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 32px;
+    }
+    .article-body {
+      color: #c0cce0;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .back-btn {
+      display: inline-block;
+      color: #f0b429;
+      font-size: 14px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      text-decoration: underline;
+    }
+
+
+    /** comment section**/
+.comments-section {
+      margin-top: 40px;
+      border-top: 1px solid #1e2a45;
+      padding-top: 32px;
+    }
+    .comments-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+    .comment-form {
+      margin-bottom: 32px;
+    }
+    .comment-input {
+      width: 100%;
+      background: #1a2235;
+      border: 1px solid #2d3a55;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      resize: vertical;
+      height: 100px;
+      margin-bottom: 12px;
+    }
+    .comment-input:focus {
+      border-color: #f0b429;
+    }
+    .btn-comment {
+      background: #f0b429;
+      border: none;
+      color: #0a0e1a;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .comment-card {
+      background: #0d1224;
+      border: 1px solid #1e2a45;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .comment-author {
+      color: #f0b429;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .comment-text {
+      color: #c0cce0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .comment-meta {
+      color: #4a5568;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .btn-delete-comment {
+      background: transparent;
+      border: none;
+      color: #fc8181;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .login-to-comment {
+      background: #0d1224;
+      border: 1px solid #1e2a45;
+      border-radius: 8px;
+      padding: 16px;
+      color: #a0aec0;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .login-to-comment a {
+      color: #f0b429;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><a href="../index.html">Coin<span>Pulse</span></a></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+    </ul>
+    <div class="nav-right" id="nav-right">
+      <a href="login.html"><button class="btn-login">Login</button></a>
+      <a href="register.html"><button class="btn-register">Register</button></a>
+    </div>
+  </nav>
+
+  
+  <!-- ARTICLE CONTENT -->
+  <div class="article-container">
+    <div class="back-btn" onclick="window.history.back()">← Back to News</div>
+    <div id="article-content">
+      <p class="loading">Loading article...</p>
+    </div>
+
+    <!-- COMMENTS SECTION -->
+    <div class="comments-section">
+      <div class="comments-title">Comments</div>
+      <div class="comment-form">
+        <div id="comment-form-container"></div>
+      </div>
+      <div id="comments-list"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2026 <span>CoinPulse</span> &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+
+
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    let currentNewsId = null;
+
+    async function fetchArticle() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      currentNewsId = id;
+
+      if (!id) {
+        document.getElementById('article-content').innerHTML =
+          '<p class="no-news">Article not found.</p>';
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/news/${id}`);
+        const news = await response.json();
+
+        if (!response.ok) {
+          document.getElementById('article-content').innerHTML =
+            '<p class="no-news">Article not found.</p>';
+          return;
+        }
+
+        document.title = `${news.title} — CoinPulse`;
+
+        document.getElementById('article-content').innerHTML = `
+          <span class="article-tag">${news.category}</span>
+          <h1 class="article-title">${news.title}</h1>
+          <div class="article-meta">
+            <span>By ${news.author?.username || 'Admin'}</span>
+            <span>${new Date(news.createdAt).toLocaleDateString()}</span>
+            <span>${news.views} views</span>
+          </div>
+          <img class="article-image"
+            src="${news.image || 'https://via.placeholder.com/800x400?text=CoinPulse'}"
+            alt="${news.title}">
+          <div class="article-body">${news.content}</div>
+        `;
+
+        fetchComments(id);
+        renderCommentForm();
+
+      } catch (error) {
+        document.getElementById('article-content').innerHTML =
+          '<p class="no-news">Failed to load article.</p>';
+      }
+    }
+
+    // Fetch comments
+    async function fetchComments(newsId) {
+      try {
+        const response = await fetch(`${API_URL}/comments/${newsId}`);
+        const comments = await response.json();
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+        const container = document.getElementById('comments-list');
+
+        if (comments.length === 0) {
+          container.innerHTML = '<p style="color:#4a5568;font-size:14px">No comments yet. Be the first to comment!</p>';
+          return;
+        }
+
+        container.innerHTML = comments.map(comment => `
+          <div class="comment-card">
+            <div class="comment-author">${comment.author?.username || 'User'}</div>
+            <div class="comment-text">${comment.content}</div>
+            <div class="comment-meta">${new Date(comment.createdAt).toLocaleDateString()}</div>
+            ${user && comment.author?._id === user.id ? 
+              `<button class="btn-delete-comment" onclick="deleteComment('${comment._id}')">Delete</button>` 
+              : ''}
+          </div>
+        `).join('');
+      } catch (error) {
+        console.log('Comments error:', error);
+      }
+    }
+
+    // Render comment form
+    function renderCommentForm() {
+      const token = localStorage.getItem('token');
+      const formContainer = document.getElementById('comment-form-container');
+
+      if (token) {
+        formContainer.innerHTML = `
+          <textarea class="comment-input" id="comment-input" 
+            placeholder="Write your comment here..."></textarea>
+          <button class="btn-comment" onclick="addComment()">Post Comment</button>
+        `;
+      } else {
+        formContainer.innerHTML = `
+          <div class="login-to-comment">
+            <a href="login.html">Login</a> to post a comment.
+          </div>
+        `;
+      }
+    }
+
+    // Add comment
+    async function addComment() {
+      const content = document.getElementById('comment-input').value;
+      const token = localStorage.getItem('token');
+
+      if (!content) {
+        alert('Please write a comment first!');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/comments/${currentNewsId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ content })
+        });
+
+        if (response.ok) {
+          document.getElementById('comment-input').value = '';
+          fetchComments(currentNewsId);
+        }
+      } catch (error) {
+        console.log('Add comment error:', error);
+      }
+    }
+
+    // Delete comment
+    async function deleteComment(id) {
+      const token = localStorage.getItem('token');
+      try {
+        const response = await fetch(`${API_URL}/comments/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (response.ok) {
+          fetchComments(currentNewsId);
+        }
+      } catch (error) {
+        console.log('Delete comment error:', error);
+      }
+    }
+
+    // Check login
+    function checkLogin() {
+      const token = localStorage.getItem('token');
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+      const navRight = document.getElementById('nav-right');
+      if (token && user) {
+        navRight.innerHTML = `
+          <span style="color:#a0aec0;font-size:14px">Hi, ${user.username}</span>
+          <button class="btn-login" onclick="logout()">Logout</button>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '../index.html';
+    }
+
+    window.onload = function () {
+      fetchArticle();
+      checkLogin();
+    };
+
+      </script>
+
+</body>
+</html>
